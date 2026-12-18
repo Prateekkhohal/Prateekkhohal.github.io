@@ -150,6 +150,18 @@
     mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
   }
 
+  /* The hero globe's canvas has no visible edge: it dissolves radially. */
+  .globe-mask {
+    /* Radial edge, intersected with a fade at the foot so the figures row
+       below the copy never sits on top of dots. */
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, #000 58%, transparent 76%);
+    -webkit-mask-composite: source-in;
+    mask-image: radial-gradient(closest-side at 50% 46%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, #000 58%, transparent 76%);
+    mask-composite: intersect;
+  }
+
   .fade-bottom-soft {
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 88%);
     mask-image: linear-gradient(to bottom, #000 45%, transparent 88%);

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FleetLattice } from "@/components/visuals/FleetLattice";
+import { FleetGlobe } from "@/components/visuals/FleetGlobe";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { StatCard } from "@/components/ui/StatCard";
@@ -57,9 +57,11 @@ export function HeroSection() {
       id="top"
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-28 sm:pb-24"
     >
-      {/* Faded out at the foot so it does not run through the figures. */}
-      <div className="fade-bottom-soft pointer-events-none absolute inset-0">
-        <FleetLattice className="h-full w-full opacity-[0.32] md:opacity-70" />
+      {/* The globe sits large on the right and bleeds off the edge. On small
+          screens it drops behind the copy at low strength. Faded at the foot
+          so it does not run through the figures. */}
+      <div className="globe-mask pointer-events-none absolute inset-y-0 -right-[38%] w-[130%] opacity-40 sm:-right-[24%] sm:w-[100%] lg:-right-[6%] lg:w-[58%] lg:opacity-100">
+        <FleetGlobe className="h-full w-full" />
       </div>
 
       <div
@@ -152,6 +154,20 @@ export function HeroSection() {
                 >
                   <FaGithub className="h-[18px] w-[18px]" aria-hidden />
                 </a>
+                <button
+                  type="button"
+                  onClick={togglePortrait}
+                  aria-pressed={!portraitHidden}
+                  aria-label={portraitHidden ? "Show photo" : "Hide photo"}
+                  title={portraitHidden ? "Show photo" : "Hide photo"}
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[color:var(--muted)] transition-colors duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  {portraitHidden ? (
+                    <Eye className="h-[18px] w-[18px]" aria-hidden />
+                  ) : (
+                    <EyeOff className="h-[18px] w-[18px]" aria-hidden />
+                  )}
+                </button>
               </div>
             </motion.div>
           </div>
@@ -162,7 +178,7 @@ export function HeroSection() {
             initial={reduced ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.2 }}
-            className="order-first flex flex-col items-center gap-2 lg:order-none lg:items-end"
+            className="order-first flex flex-col items-center gap-2 lg:order-none lg:items-end lg:self-start"
           >
             <AnimatePresence initial={false}>
               {!portraitHidden && (
@@ -197,19 +213,6 @@ export function HeroSection() {
               )}
             </AnimatePresence>
 
-            <button
-              type="button"
-              onClick={togglePortrait}
-              aria-pressed={portraitHidden}
-              className="mono inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-3 text-[10px] text-[color:var(--dim)] transition-colors duration-200 hover:bg-white/5 hover:text-white"
-            >
-              {portraitHidden ? (
-                <Eye className="h-3.5 w-3.5" aria-hidden />
-              ) : (
-                <EyeOff className="h-3.5 w-3.5" aria-hidden />
-              )}
-              {portraitHidden ? "Show photo" : "Hide photo"}
-            </button>
           </motion.div>
         </div>
 
