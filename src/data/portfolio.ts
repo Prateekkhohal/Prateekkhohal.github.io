@@ -64,6 +64,20 @@ export type SmallProject = {
   image: string;
 };
 
+export type Game = {
+  id: string;
+  name: string;
+  genre: string;
+  description: string;
+  /** Feature tags, shown as chips. */
+  tags: string[];
+  play: string;
+  code: string;
+  poster: string;
+  /** The flagship gets the wide card. */
+  flagship?: boolean;
+};
+
 export type SkillGroup = {
   category: string;
   items: string[];
@@ -342,38 +356,6 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const smallProjects: SmallProject[] = [
   {
-    id: "merry-snowball",
-    name: "Merry Snowball Showdown",
-    category: "Unity VR",
-    description: "Physics-based hand-tracked throwing with real-time collision detection on HTC VIVE PRO.",
-    href: "https://github.com/Prateekkhohal/Merry_Snowball_VR_Game",
-    image: "/Assets/IMAGES/Merry_Snowball_Game.webp",
-  },
-  {
-    id: "mario-2d",
-    name: "Mario 2D Remake",
-    category: "Unity 2D",
-    description: "A 2D platformer rebuild with tile-based levels and classic run and jump movement.",
-    href: "https://github.com/Prateekkhohal/Mario_2D",
-    image: "/Assets/IMAGES/Mario_2D.webp",
-  },
-  {
-    id: "color-switch",
-    name: "Color Switch",
-    category: "Unity 2D",
-    description: "Arcade game built around colour-matched collision: the ball only passes through matching segments.",
-    href: "https://github.com/Prateekkhohal/Color_Switch",
-    image: "/Assets/IMAGES/Color_Switch.webp",
-  },
-  {
-    id: "speed-racer",
-    name: "Speed Racer",
-    category: "Unity 3D",
-    description: "A racing game built around vehicle physics and track collision handling.",
-    href: "https://github.com/Prateekkhohal/Car_Racing_Game",
-    image: "/Assets/IMAGES/Car_Racing_Game.webp",
-  },
-  {
     id: "appetizers",
     name: "Appetizers",
     category: "iOS, SwiftUI",
@@ -388,6 +370,68 @@ export const smallProjects: SmallProject[] = [
     description: "SwiftUI iOS weather client reading current conditions from a live forecast API.",
     href: "https://github.com/Prateekkhohal/weather--app",
     image: "/Assets/IMAGES/ios-weather.webp",
+  },
+];
+
+/**
+ * The five Unity games, all playable in the browser. Repos and play links use
+ * the names the games were renamed to in December 2026.
+ */
+export const games: Game[] = [
+  {
+    id: "apex-line",
+    name: "Apex Line",
+    genre: "Night street racing",
+    description:
+      "A rain-soaked harbour circuit at night: floodlit straights, a lit city and marina, spray off every wheel. Three AI rivals on a computed racing line, drift boost, near-miss scoring, and online races.",
+    tags: ["Unity 6 URP", "WebGL + native macOS", "Racing-line AI", "Online multiplayer"],
+    play: "https://prateekkhohal.github.io/apex-line/",
+    code: "https://github.com/Prateekkhohal/apex-line",
+    poster: "/Assets/IMAGES/games/apex-line.webp",
+    flagship: true,
+  },
+  {
+    id: "breach-point",
+    name: "Breach Point",
+    genre: "Arena shooter",
+    description:
+      "Wave-based shooter in an industrial yard, with online co-op and free-for-all.",
+    tags: ["Unity 6 URP", "Online co-op / FFA"],
+    play: "https://prateekkhohal.github.io/breach-point/",
+    code: "https://github.com/Prateekkhohal/breach-point",
+    poster: "/Assets/IMAGES/games/breach-point.webp",
+  },
+  {
+    id: "frostbite-arena",
+    name: "Frostbite Arena",
+    genre: "Snowball fight",
+    description:
+      "First-person snowball fight in a snowfield arena. The web build of a hand-tracked VR game for HTC VIVE Pro.",
+    tags: ["Unity 6 URP", "VR origin"],
+    play: "https://prateekkhohal.github.io/frostbite-arena/",
+    code: "https://github.com/Prateekkhohal/frostbite-arena",
+    poster: "/Assets/IMAGES/games/frostbite-arena.webp",
+  },
+  {
+    id: "hue-hop",
+    name: "Hue Hop",
+    genre: "Colour arcade",
+    description:
+      "Hop through rings only where the colour matches. Every ring is generated so a colour swap is always survivable.",
+    tags: ["Unity 6", "Touch + keyboard"],
+    play: "https://prateekkhohal.github.io/hue-hop/",
+    code: "https://github.com/Prateekkhohal/hue-hop",
+    poster: "/Assets/IMAGES/games/hue-hop.webp",
+  },
+  {
+    id: "tile-trek",
+    name: "Tile Trek",
+    genre: "2D platformer",
+    description: "Tile-based levels with tight run-and-jump movement.",
+    tags: ["Unity 6", "2D"],
+    play: "https://prateekkhohal.github.io/tile-trek/",
+    code: "https://github.com/Prateekkhohal/tile-trek",
+    poster: "/Assets/IMAGES/games/tile-trek.webp",
   },
 ];
 
@@ -482,6 +526,7 @@ export const sections = [
   { id: "work", label: "Work" },
   { id: "clients", label: "Forward Deployed" },
   { id: "projects", label: "Projects" },
+  { id: "games", label: "Games" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
 ];

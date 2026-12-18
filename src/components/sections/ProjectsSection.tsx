@@ -239,7 +239,7 @@ export function ProjectsSection() {
                 Earlier builds
               </h3>
               <p className="text-sm text-[color:var(--dim)]">
-                Unity and iOS repositories, all public on GitHub.
+                iOS repositories, public on GitHub.
               </p>
             </div>
           </Reveal>

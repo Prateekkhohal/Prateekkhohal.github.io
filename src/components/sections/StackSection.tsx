@@ -10,7 +10,7 @@ export function StackSection() {
     <section id="stack" className="relative scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          index="04"
+          index="05"
           title="Stack"
           lede="What I have actually shipped with. Nothing here is aspirational."
         />

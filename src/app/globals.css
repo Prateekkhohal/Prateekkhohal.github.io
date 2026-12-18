@@ -20,6 +20,8 @@
 
     --accent: #2563eb;
     --accent-bright: #3b82f6;
+    /* Warm second accent: the globe's command pulses, the games' play buttons. */
+    --ember: #ff9a4d;
 
     /* Depth scale. Shadows get softer and wider as elements rise off the page. */
     --depth-1: 0 1px 2px rgb(0 0 0 / 0.4);

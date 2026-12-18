@@ -15,7 +15,7 @@ export function ContactSection() {
     <section id="contact" className="relative scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          index="05"
+          index="06"
           title="Get in touch"
           lede="The fastest route is email. I read everything that arrives there."
         />
